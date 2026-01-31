@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sealovesky - Developer Portfolio</title>
+  <meta name="description" content="Flutter & Swift developer building privacy-focused apps and creative macOS tools.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#0F172A',
+            card: '#1E293B',
+            border: '#334155',
+            accent: '#22C55E',
+            muted: '#94A3B8',
+          },
+          fontFamily: {
+            heading: ['Archivo', 'sans-serif'],
+            body: ['Space Grotesk', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Space Grotesk', sans-serif; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Archivo', sans-serif; }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { transition: none; opacity: 1; transform: none; }
+    }
+
+    .project-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      border-color: #22C55E;
+    }
+
+    .tag {
+      transition: background-color 0.2s ease;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-100 antialiased">
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
+    <div class="hero-glow top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="max-w-3xl mx-auto text-center fade-in">
+      <img
+        src="https://avatars.githubusercontent.com/u/7369297?v=4"
+        alt="sealovesky avatar"
+        width="96"
+        height="96"
+        class="w-24 h-24 rounded-full mx-auto mb-8 ring-2 ring-border"
+      >
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">
+        sealovesky
+      </h1>
+      <p class="text-lg md:text-xl text-muted max-w-xl mx-auto mb-8 leading-relaxed">
+        Flutter &amp; Swift developer crafting privacy-focused apps<br class="hidden sm:block">
+        and creative macOS utilities.
+      </p>
+      <div class="flex items-center justify-center gap-6">
+        <a href="https://github.com/sealovesky"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-surface font-semibold cursor-pointer transition-colors duration-200 hover:bg-green-400 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface"
+           aria-label="View GitHub profile">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="#projects"
+           class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border text-slate-300 font-medium cursor-pointer transition-colors duration-200 hover:border-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-border focus:ring-offset-2 focus:ring-offset-surface">
+          View Projects
+        </a>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted">
+      <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="px-6 py-24">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 fade-in">Projects</h2>
+      <p class="text-muted mb-12 fade-in">Open source apps and tools I've built recently.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- leting -->
+        <a href="https://github.com/sealovesky/leting" target="_blank" rel="noopener noreferrer"
+           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+            </div>
+            <span class="text-xs font-medium text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded-full">Dart</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Leting</h3>
+          <p class="text-sm text-muted mb-4 leading-relaxed">Local music player with Apple Music style dark theme UI, built with Flutter.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">flutter</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">music</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">android</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">iOS</span>
+          </div>
+        </a>
+
+        <!-- Secret Vault -->
+        <a href="https://github.com/sealovesky/secret_vault" target="_blank" rel="noopener noreferrer"
+           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            </div>
+            <span class="text-xs font-medium text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-full">Dart</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Secret Vault</h3>
+          <p class="text-sm text-muted mb-4 leading-relaxed">Privacy-focused local password manager & private notes with AES-256 encryption.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">flutter</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">encryption</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">privacy</span>
+          </div>
+        </a>
+
+        <!-- Claude Term -->
+        <a href="https://github.com/sealovesky/claude-term" target="_blank" rel="noopener noreferrer"
+           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/></svg>
+            </div>
+            <span class="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">Dart</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Claude Term</h3>
+          <p class="text-sm text-muted mb-4 leading-relaxed">Mobile SSH terminal for Claude Code. Connect and code from your phone.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">flutter</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">ssh</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">claude</span>
+          </div>
+        </a>
+
+        <!-- MenuBarTimer -->
+        <a href="https://github.com/sealovesky/MenuBarTimer" target="_blank" rel="noopener noreferrer"
+           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <span class="text-xs font-medium text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded-full">Swift</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">MenuBarTimer</h3>
+          <p class="text-sm text-muted mb-4 leading-relaxed">A lightweight Pomodoro timer for the macOS menu bar. Built with SwiftUI.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">swiftui</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">macos</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">pomodoro</span>
+          </div>
+        </a>
+
+        <!-- ScreenPets -->
+        <a href="https://github.com/sealovesky/ScreenPets" target="_blank" rel="noopener noreferrer"
+           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/></svg>
+            </div>
+            <span class="text-xs font-medium text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full">Swift</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">ScreenPets</h3>
+          <p class="text-sm text-muted mb-4 leading-relaxed">Native macOS menu bar app with animated desktop pets roaming your screen.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">swiftui</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">macos</span>
+            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">animation</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section class="px-6 py-24 border-t border-border">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 fade-in">Tech Stack</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-in">
+        <div class="bg-card border border-border rounded-xl p-5 text-center">
+          <div class="text-2xl font-bold text-sky-400 mb-1">Flutter</div>
+          <div class="text-sm text-muted">Cross-platform</div>
+        </div>
+        <div class="bg-card border border-border rounded-xl p-5 text-center">
+          <div class="text-2xl font-bold text-blue-400 mb-1">Dart</div>
+          <div class="text-sm text-muted">Primary language</div>
+        </div>
+        <div class="bg-card border border-border rounded-xl p-5 text-center">
+          <div class="text-2xl font-bold text-orange-400 mb-1">Swift</div>
+          <div class="text-sm text-muted">macOS native</div>
+        </div>
+        <div class="bg-card border border-border rounded-xl p-5 text-center">
+          <div class="text-2xl font-bold text-purple-400 mb-1">SwiftUI</div>
+          <div class="text-sm text-muted">Apple UI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="px-6 py-12 border-t border-border">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-muted">&copy; 2026 sealovesky. Built with Tailwind CSS.</p>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/sealovesky" target="_blank" rel="noopener noreferrer"
+           class="text-muted cursor-pointer transition-colors duration-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-accent rounded"
+           aria-label="GitHub">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="https://www.sealovesky.com" target="_blank" rel="noopener noreferrer"
+           class="text-muted cursor-pointer transition-colors duration-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-accent rounded"
+           aria-label="Website">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5a17.92 17.92 0 01-8.716-4.247m0 0A8.966 8.966 0 013 12c0-1.777.514-3.432 1.4-4.834"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Animation -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
