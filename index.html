@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>sealovesky - Developer Portfolio</title>
-  <meta name="description" content="Flutter & Swift developer building privacy-focused apps and creative macOS tools.">
+  <title>sealovesky - Projects</title>
+  <meta name="description" content="Open source Flutter & Swift projects by sealovesky.">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -16,6 +16,7 @@
           colors: {
             surface: '#0F172A',
             card: '#1E293B',
+            'card-hover': '#253349',
             border: '#334155',
             accent: '#22C55E',
             muted: '#94A3B8',
@@ -35,214 +36,249 @@
 
     .fade-in {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in.d1 { transition-delay: 0.1s; }
+    .fade-in.d2 { transition-delay: 0.2s; }
+    .fade-in.d3 { transition-delay: 0.3s; }
 
     @media (prefers-reduced-motion: reduce) {
       .fade-in { transition: none; opacity: 1; transform: none; }
     }
 
-    .project-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    .showcase-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-      border-color: #22C55E;
-    }
-
-    .tag {
-      transition: background-color 0.2s ease;
+    .showcase-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
     }
 
-    .hero-glow {
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
+    .screenshots-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-snap-type: x mandatory;
+    }
+    .screenshots-row::-webkit-scrollbar { display: none; }
+    .screenshots-row img {
+      scroll-snap-align: start;
+      flex-shrink: 0;
+    }
+
+    .mac-screenshot {
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     }
   </style>
 </head>
 <body class="bg-surface text-slate-100 antialiased">
 
-  <!-- Hero -->
-  <section class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
-    <div class="hero-glow top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-    <div class="max-w-3xl mx-auto text-center fade-in">
-      <img
-        src="https://avatars.githubusercontent.com/u/7369297?v=4"
-        alt="sealovesky avatar"
-        width="96"
-        height="96"
-        class="w-24 h-24 rounded-full mx-auto mb-8 ring-2 ring-border"
-      >
-      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">
-        sealovesky
-      </h1>
-      <p class="text-lg md:text-xl text-muted max-w-xl mx-auto mb-8 leading-relaxed">
-        Flutter &amp; Swift developer crafting privacy-focused apps<br class="hidden sm:block">
-        and creative macOS utilities.
-      </p>
-      <div class="flex items-center justify-center gap-6">
-        <a href="https://github.com/sealovesky"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-surface font-semibold cursor-pointer transition-colors duration-200 hover:bg-green-400 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface"
-           aria-label="View GitHub profile">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
-        </a>
-        <a href="#projects"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border text-slate-300 font-medium cursor-pointer transition-colors duration-200 hover:border-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-border focus:ring-offset-2 focus:ring-offset-surface">
-          View Projects
+  <!-- Compact Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-surface/80 border-b border-border/50">
+    <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 cursor-pointer">
+        <img src="https://avatars.githubusercontent.com/u/7369297?v=4" alt="avatar" width="28" height="28" class="w-7 h-7 rounded-full">
+        <span class="font-heading font-semibold text-sm">sealovesky</span>
+      </a>
+      <a href="https://github.com/sealovesky" target="_blank" rel="noopener noreferrer"
+         class="text-sm text-muted cursor-pointer transition-colors duration-200 hover:text-white flex items-center gap-1.5"
+         aria-label="GitHub profile">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main class="pt-14">
+
+    <!-- Hero - compact, project focused -->
+    <section class="px-6 pt-16 pb-8">
+      <div class="max-w-6xl mx-auto">
+        <h1 class="font-heading text-3xl md:text-5xl font-extrabold tracking-tight mb-3 fade-in">
+          Open Source Projects
+        </h1>
+        <p class="text-muted text-lg max-w-2xl fade-in d1">
+          Flutter & Swift apps — from privacy tools to creative desktop utilities.
+        </p>
+      </div>
+    </section>
+
+    <!-- Project 1: Leting -->
+    <section class="px-6 py-10">
+      <div class="max-w-6xl mx-auto">
+        <a href="https://github.com/sealovesky/leting" target="_blank" rel="noopener noreferrer"
+           class="showcase-card block bg-card border border-border rounded-3xl overflow-hidden cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent">
+          <div class="grid md:grid-cols-2 gap-0">
+            <!-- Screenshots -->
+            <div class="bg-gradient-to-br from-pink-950/40 to-surface p-6 md:p-8">
+              <div class="screenshots-row">
+                <img src="https://raw.githubusercontent.com/sealovesky/leting/main/screenshots/player.jpg" alt="Leting player" width="160" class="w-40 rounded-2xl shadow-lg">
+                <img src="https://raw.githubusercontent.com/sealovesky/leting/main/screenshots/home.jpg" alt="Leting home" width="160" class="w-40 rounded-2xl shadow-lg">
+                <img src="https://raw.githubusercontent.com/sealovesky/leting/main/screenshots/library.jpg" alt="Leting library" width="160" class="w-40 rounded-2xl shadow-lg">
+                <img src="https://raw.githubusercontent.com/sealovesky/leting/main/screenshots/equalizer.jpg" alt="Leting equalizer" width="160" class="w-40 rounded-2xl shadow-lg">
+              </div>
+            </div>
+            <!-- Info -->
+            <div class="p-6 md:p-8 flex flex-col justify-center">
+              <div class="flex items-center gap-3 mb-4">
+                <img src="https://raw.githubusercontent.com/sealovesky/leting/main/assets/app_icon.png" alt="Leting icon" width="48" height="48" class="w-12 h-12 rounded-xl">
+                <div>
+                  <h2 class="font-heading text-xl font-bold">Leting</h2>
+                  <span class="text-xs text-pink-400 font-medium">Flutter / Dart</span>
+                </div>
+              </div>
+              <p class="text-muted text-sm leading-relaxed mb-5">Local music player with Apple Music style dark theme UI. Browse by artists, albums, playlists with a built-in equalizer.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">music-player</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">flutter</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">android</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">iOS</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">macOS</span>
+              </div>
+            </div>
+          </div>
         </a>
       </div>
-    </div>
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted">
-      <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-    </div>
-  </section>
+    </section>
 
-  <!-- Projects -->
-  <section id="projects" class="px-6 py-24">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 fade-in">Projects</h2>
-      <p class="text-muted mb-12 fade-in">Open source apps and tools I've built recently.</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- leting -->
-        <a href="https://github.com/sealovesky/leting" target="_blank" rel="noopener noreferrer"
-           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center">
-              <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
-            </div>
-            <span class="text-xs font-medium text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded-full">Dart</span>
-          </div>
-          <h3 class="text-lg font-semibold mb-2">Leting</h3>
-          <p class="text-sm text-muted mb-4 leading-relaxed">Local music player with Apple Music style dark theme UI, built with Flutter.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">flutter</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">music</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">android</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">iOS</span>
-          </div>
-        </a>
-
-        <!-- Secret Vault -->
+    <!-- Project 2: Secret Vault -->
+    <section class="px-6 py-10">
+      <div class="max-w-6xl mx-auto">
         <a href="https://github.com/sealovesky/secret_vault" target="_blank" rel="noopener noreferrer"
-           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center">
-              <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+           class="showcase-card block bg-card border border-border rounded-3xl overflow-hidden cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent">
+          <div class="grid md:grid-cols-2 gap-0">
+            <div class="bg-gradient-to-br from-violet-950/40 to-surface p-6 md:p-8">
+              <div class="screenshots-row">
+                <img src="https://raw.githubusercontent.com/sealovesky/secret_vault/main/assets/screenshots/screenshot_0.jpg" alt="Lock screen" width="160" class="w-40 rounded-2xl shadow-lg">
+                <img src="https://raw.githubusercontent.com/sealovesky/secret_vault/main/assets/screenshots/screenshot_1.jpg" alt="Passwords" width="160" class="w-40 rounded-2xl shadow-lg">
+                <img src="https://raw.githubusercontent.com/sealovesky/secret_vault/main/assets/screenshots/screenshot_2.jpg" alt="Notes" width="160" class="w-40 rounded-2xl shadow-lg">
+                <img src="https://raw.githubusercontent.com/sealovesky/secret_vault/main/assets/screenshots/screenshot_3.jpg" alt="Settings" width="160" class="w-40 rounded-2xl shadow-lg">
+              </div>
             </div>
-            <span class="text-xs font-medium text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-full">Dart</span>
-          </div>
-          <h3 class="text-lg font-semibold mb-2">Secret Vault</h3>
-          <p class="text-sm text-muted mb-4 leading-relaxed">Privacy-focused local password manager & private notes with AES-256 encryption.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">flutter</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">encryption</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">privacy</span>
+            <div class="p-6 md:p-8 flex flex-col justify-center">
+              <div class="flex items-center gap-3 mb-4">
+                <img src="https://raw.githubusercontent.com/sealovesky/secret_vault/main/assets/icon/app_icon.png" alt="Secret Vault icon" width="48" height="48" class="w-12 h-12 rounded-xl">
+                <div>
+                  <h2 class="font-heading text-xl font-bold">Secret Vault</h2>
+                  <span class="text-xs text-violet-400 font-medium">Flutter / Dart</span>
+                </div>
+              </div>
+              <p class="text-muted text-sm leading-relaxed mb-5">Privacy-focused local password manager & private notes app. AES-256 encryption, biometric unlock, encrypted backups.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">password-manager</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">encryption</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">privacy</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">biometric</span>
+              </div>
+            </div>
           </div>
         </a>
+      </div>
+    </section>
 
-        <!-- Claude Term -->
+    <!-- Project 3: Claude Term -->
+    <section class="px-6 py-10">
+      <div class="max-w-6xl mx-auto">
         <a href="https://github.com/sealovesky/claude-term" target="_blank" rel="noopener noreferrer"
-           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
-              <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/></svg>
+           class="showcase-card block bg-card border border-border rounded-3xl overflow-hidden cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent">
+          <div class="grid md:grid-cols-2 gap-0">
+            <div class="bg-gradient-to-br from-emerald-950/40 to-surface p-6 md:p-8">
+              <div class="screenshots-row">
+                <img src="https://raw.githubusercontent.com/sealovesky/claude-term/main/assets/screenshots/01_home.jpg" alt="Home" width="160" class="w-40 rounded-2xl shadow-lg">
+                <img src="https://raw.githubusercontent.com/sealovesky/claude-term/main/assets/screenshots/02_connection_form.jpg" alt="Connection" width="160" class="w-40 rounded-2xl shadow-lg">
+                <img src="https://raw.githubusercontent.com/sealovesky/claude-term/main/assets/screenshots/03_terminal.jpg" alt="Terminal" width="160" class="w-40 rounded-2xl shadow-lg">
+                <img src="https://raw.githubusercontent.com/sealovesky/claude-term/main/assets/screenshots/04_themes.jpg" alt="Themes" width="160" class="w-40 rounded-2xl shadow-lg">
+              </div>
             </div>
-            <span class="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">Dart</span>
-          </div>
-          <h3 class="text-lg font-semibold mb-2">Claude Term</h3>
-          <p class="text-sm text-muted mb-4 leading-relaxed">Mobile SSH terminal for Claude Code. Connect and code from your phone.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">flutter</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">ssh</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">claude</span>
+            <div class="p-6 md:p-8 flex flex-col justify-center">
+              <div class="flex items-center gap-3 mb-4">
+                <img src="https://raw.githubusercontent.com/sealovesky/claude-term/main/assets/icon/app_icon_1024.png" alt="Claude Term icon" width="48" height="48" class="w-12 h-12 rounded-xl">
+                <div>
+                  <h2 class="font-heading text-xl font-bold">Claude Term</h2>
+                  <span class="text-xs text-emerald-400 font-medium">Flutter / Dart</span>
+                </div>
+              </div>
+              <p class="text-muted text-sm leading-relaxed mb-5">Mobile SSH terminal for Claude Code. Connect to remote servers and code from your phone with multiple themes.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">ssh</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">terminal</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">claude-code</span>
+                <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">mobile</span>
+              </div>
+            </div>
           </div>
         </a>
+      </div>
+    </section>
+
+    <!-- macOS Projects Row -->
+    <section class="px-6 py-10">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
 
         <!-- MenuBarTimer -->
         <a href="https://github.com/sealovesky/MenuBarTimer" target="_blank" rel="noopener noreferrer"
-           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
-              <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+           class="showcase-card block bg-card border border-border rounded-3xl overflow-hidden cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent">
+          <div class="bg-gradient-to-br from-orange-950/30 to-surface p-5">
+            <div class="flex gap-2 justify-center">
+              <img src="https://raw.githubusercontent.com/sealovesky/MenuBarTimer/main/assets/screenshots/timer.png" alt="Timer" class="mac-screenshot h-36 object-contain">
+              <img src="https://raw.githubusercontent.com/sealovesky/MenuBarTimer/main/assets/screenshots/settings.png" alt="Settings" class="mac-screenshot h-36 object-contain">
+              <img src="https://raw.githubusercontent.com/sealovesky/MenuBarTimer/main/assets/screenshots/stats.png" alt="Stats" class="mac-screenshot h-36 object-contain">
             </div>
-            <span class="text-xs font-medium text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded-full">Swift</span>
           </div>
-          <h3 class="text-lg font-semibold mb-2">MenuBarTimer</h3>
-          <p class="text-sm text-muted mb-4 leading-relaxed">A lightweight Pomodoro timer for the macOS menu bar. Built with SwiftUI.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">swiftui</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">macos</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">pomodoro</span>
+          <div class="p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <img src="https://raw.githubusercontent.com/sealovesky/MenuBarTimer/main/icon_final.svg" alt="MenuBarTimer icon" width="40" height="40" class="w-10 h-10 rounded-lg">
+              <div>
+                <h2 class="font-heading text-lg font-bold">MenuBarTimer</h2>
+                <span class="text-xs text-orange-400 font-medium">SwiftUI / macOS</span>
+              </div>
+            </div>
+            <p class="text-muted text-sm leading-relaxed mb-4">Lightweight Pomodoro timer for the macOS menu bar. Focus sessions, break reminders, and statistics.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">pomodoro</span>
+              <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">productivity</span>
+              <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">menu-bar</span>
+            </div>
           </div>
         </a>
 
         <!-- ScreenPets -->
         <a href="https://github.com/sealovesky/ScreenPets" target="_blank" rel="noopener noreferrer"
-           class="project-card block bg-card border border-border rounded-2xl p-6 cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
-              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/></svg>
-            </div>
-            <span class="text-xs font-medium text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full">Swift</span>
+           class="showcase-card block bg-card border border-border rounded-3xl overflow-hidden cursor-pointer fade-in focus:outline-none focus:ring-2 focus:ring-accent">
+          <div class="bg-gradient-to-br from-cyan-950/30 to-surface p-5 flex items-center justify-center">
+            <img src="https://raw.githubusercontent.com/sealovesky/ScreenPets/main/assets/screenshots/dragon-demo.gif" alt="ScreenPets dragon" class="mac-screenshot h-36 object-contain">
           </div>
-          <h3 class="text-lg font-semibold mb-2">ScreenPets</h3>
-          <p class="text-sm text-muted mb-4 leading-relaxed">Native macOS menu bar app with animated desktop pets roaming your screen.</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">swiftui</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">macos</span>
-            <span class="tag text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded-full">animation</span>
+          <div class="p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <img src="https://raw.githubusercontent.com/sealovesky/ScreenPets/main/ScreenPets/Resources/AppIcon.svg" alt="ScreenPets icon" width="40" height="40" class="w-10 h-10 rounded-lg">
+              <div>
+                <h2 class="font-heading text-lg font-bold">ScreenPets</h2>
+                <span class="text-xs text-cyan-400 font-medium">SwiftUI / macOS</span>
+              </div>
+            </div>
+            <p class="text-muted text-sm leading-relaxed mb-4">Animated desktop pets for macOS. Dragons, Nyan Cat, ghosts roaming across your screens with multi-monitor support.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">desktop-pet</span>
+              <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">animation</span>
+              <span class="text-xs text-slate-400 bg-slate-700/50 px-2.5 py-1 rounded-full">multi-screen</span>
+            </div>
           </div>
         </a>
 
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Tech Stack -->
-  <section class="px-6 py-24 border-t border-border">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold mb-12 fade-in">Tech Stack</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-in">
-        <div class="bg-card border border-border rounded-xl p-5 text-center">
-          <div class="text-2xl font-bold text-sky-400 mb-1">Flutter</div>
-          <div class="text-sm text-muted">Cross-platform</div>
-        </div>
-        <div class="bg-card border border-border rounded-xl p-5 text-center">
-          <div class="text-2xl font-bold text-blue-400 mb-1">Dart</div>
-          <div class="text-sm text-muted">Primary language</div>
-        </div>
-        <div class="bg-card border border-border rounded-xl p-5 text-center">
-          <div class="text-2xl font-bold text-orange-400 mb-1">Swift</div>
-          <div class="text-sm text-muted">macOS native</div>
-        </div>
-        <div class="bg-card border border-border rounded-xl p-5 text-center">
-          <div class="text-2xl font-bold text-purple-400 mb-1">SwiftUI</div>
-          <div class="text-sm text-muted">Apple UI</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="px-6 py-12 border-t border-border">
+  <footer class="px-6 py-10 border-t border-border">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-muted">&copy; 2026 sealovesky. Built with Tailwind CSS.</p>
+      <p class="text-sm text-muted">&copy; 2026 sealovesky</p>
       <div class="flex items-center gap-6">
         <a href="https://github.com/sealovesky" target="_blank" rel="noopener noreferrer"
            class="text-muted cursor-pointer transition-colors duration-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-accent rounded"
@@ -258,26 +294,13 @@
     </div>
   </footer>
 
-  <!-- Scroll Animation -->
   <script>
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
       });
-    }, { threshold: 0.1 });
-
+    }, { threshold: 0.08 });
     document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
-
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
   </script>
 </body>
 </html>
